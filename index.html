@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Шахматы</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <div class="left">
+    <div class="captured" id="capBlack" aria-label="Взятые чёрные фигуры"></div>
+    <div class="board-wrap">
+      <div class="files top">
+        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+      </div>
+      <div class="ranks left">
+        <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+      </div>
+      <div id="board" class="board" role="grid" aria-label="Шахматная доска"></div>
+      <div class="ranks right">
+        <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+      </div>
+      <div class="files bottom">
+        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+      </div>
+    </div>
+    <div class="captured" id="capWhite" aria-label="Взятые белые фигуры"></div>
+  </div>
+
+  <aside class="panel">
+    <h1>Шахматы</h1>
+    <div id="status" class="status">Ход белых</div>
+
+    <div class="row">
+      <button id="btnNew">Новая партия</button>
+      <button id="btnUndo">Отменить ход</button>
+    </div>
+
+    <fieldset>
+      <legend>Режим</legend>
+      <label><input type="radio" name="mode" value="pvp" checked> Игрок vs Игрок</label>
+      <label><input type="radio" name="mode" value="ai"> Игрок vs ИИ</label>
+    </fieldset>
+
+    <fieldset id="aiOptions" hidden>
+      <legend>ИИ</legend>
+      <label>Вы играете:
+        <select id="humanColor">
+          <option value="w" selected>белыми</option>
+          <option value="b">чёрными</option>
+        </select>
+      </label>
+      <label>Сложность:
+        <select id="aiDepth">
+          <option value="1">1 (очень легко)</option>
+          <option value="2">2 (легко)</option>
+          <option value="3" selected>3 (средне)</option>
+          <option value="4">4 (медленно)</option>
+        </select>
+      </label>
+    </fieldset>
+
+    <div class="hist-wrap">
+      <h3>Ходы</h3>
+      <ol id="history" class="history"></ol>
+    </div>
+
+    <footer>
+      <small>Фигуры: <a href="https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces" target="_blank" rel="noopener">Wikimedia Commons</a>, набор Cburnett, CC BY-SA 3.0.</small>
+    </footer>
+  </aside>
+</div>
+
+<div id="promoModal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-title">Выберите фигуру</div>
+    <div class="promo-choices">
+      <button data-piece="Q" class="promo-btn" aria-label="Ферзь"></button>
+      <button data-piece="R" class="promo-btn" aria-label="Ладья"></button>
+      <button data-piece="B" class="promo-btn" aria-label="Слон"></button>
+      <button data-piece="N" class="promo-btn" aria-label="Конь"></button>
+    </div>
+  </div>
+</div>
+
+<script src="chess.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>

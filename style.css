@@ -1,0 +1,280 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #2b2b2b;
+  color: #e8e8e8;
+  font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px;
+  flex-wrap: wrap;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ---------- Captured pieces row ---------- */
+
+.captured {
+  height: 36px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 2px;
+  background: #3a3a3a;
+  border-radius: 6px;
+  min-width: 480px;
+}
+
+.captured .piece {
+  width: 26px;
+  height: 26px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* ---------- Board wrapper with coordinates ---------- */
+
+.board-wrap {
+  display: grid;
+  grid-template-columns: 24px 1fr 24px;
+  grid-template-rows: 24px 1fr 24px;
+  gap: 0;
+}
+
+.files, .ranks {
+  display: grid;
+  font-size: 12px;
+  color: #aaa;
+  user-select: none;
+}
+.files {
+  grid-template-columns: repeat(8, 1fr);
+  text-align: center;
+  align-items: center;
+}
+.ranks {
+  grid-template-rows: repeat(8, 1fr);
+  justify-items: center;
+  align-content: stretch;
+  align-items: center;
+}
+.files.top    { grid-column: 2; grid-row: 1; }
+.files.bottom { grid-column: 2; grid-row: 3; }
+.ranks.left   { grid-column: 1; grid-row: 2; }
+.ranks.right  { grid-column: 3; grid-row: 2; }
+
+/* ---------- Board ---------- */
+
+.board {
+  grid-column: 2; grid-row: 2;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: min(80vmin, 640px);
+  height: min(80vmin, 640px);
+  border: 2px solid #1a1a1a;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+}
+
+.square {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+}
+.square.light { background: #eed7b5; }
+.square.dark  { background: #a97950; }
+
+.square.selected {
+  background: #f5e26b !important;
+}
+
+.square.last-move {
+  box-shadow: inset 0 0 0 4px rgba(255, 220, 50, 0.45);
+}
+
+.square.in-check {
+  background: radial-gradient(circle, #ff5a5a 0%, #d23030 60%, transparent 70%) !important;
+}
+
+/* Move hint dots & rings */
+.square.move-target::after {
+  content: "";
+  position: absolute;
+  width: 28%;
+  height: 28%;
+  border-radius: 50%;
+  background: rgba(30, 30, 30, 0.35);
+  pointer-events: none;
+}
+.square.capture-target::after {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 5px solid rgba(30, 30, 30, 0.45);
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Pieces */
+.piece {
+  width: 88%;
+  height: 88%;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.4));
+}
+
+.piece.wK { background-image: url("assets/pieces/wK.svg"); }
+.piece.wQ { background-image: url("assets/pieces/wQ.svg"); }
+.piece.wR { background-image: url("assets/pieces/wR.svg"); }
+.piece.wB { background-image: url("assets/pieces/wB.svg"); }
+.piece.wN { background-image: url("assets/pieces/wN.svg"); }
+.piece.wP { background-image: url("assets/pieces/wP.svg"); }
+.piece.bK { background-image: url("assets/pieces/bK.svg"); }
+.piece.bQ { background-image: url("assets/pieces/bQ.svg"); }
+.piece.bR { background-image: url("assets/pieces/bR.svg"); }
+.piece.bB { background-image: url("assets/pieces/bB.svg"); }
+.piece.bN { background-image: url("assets/pieces/bN.svg"); }
+.piece.bP { background-image: url("assets/pieces/bP.svg"); }
+
+/* ---------- Side panel ---------- */
+
+.panel {
+  width: 280px;
+  background: #383838;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.status {
+  padding: 10px 12px;
+  background: #2a2a2a;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  min-height: 24px;
+}
+.status.check  { background: #6a3a2a; color: #ffd9c2; }
+.status.over   { background: #4a3a6a; color: #d9c2ff; font-weight: 700; }
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+button {
+  flex: 1;
+  padding: 8px 10px;
+  background: #555;
+  color: #fff;
+  border: 1px solid #6a6a6a;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover { background: #666; }
+button:active { background: #444; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+fieldset {
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+fieldset legend { padding: 0 6px; color: #bbb; font-size: 13px; }
+fieldset label  { display: block; margin: 4px 0; font-size: 14px; }
+
+select, input[type="radio"] {
+  font: inherit;
+}
+
+.hist-wrap h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #bbb;
+  font-weight: 600;
+}
+.history {
+  margin: 0;
+  padding: 8px 12px 8px 32px;
+  background: #2a2a2a;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  font-family: "Consolas", "Menlo", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.history li::marker { color: #888; }
+
+footer small { color: #999; font-size: 11px; }
+footer a { color: #99c0ff; }
+
+/* ---------- Promotion modal ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.modal[hidden] { display: none; }
+
+.modal-box {
+  background: #383838;
+  padding: 18px 22px;
+  border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  text-align: center;
+}
+.modal-title {
+  margin-bottom: 10px;
+  color: #ddd;
+  font-size: 15px;
+}
+.promo-choices {
+  display: flex;
+  gap: 8px;
+}
+.promo-btn {
+  width: 64px;
+  height: 64px;
+  background-color: #555;
+  background-size: 80%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 2px solid #777;
+  border-radius: 6px;
+  padding: 0;
+  flex: 0 0 64px;
+}
+.promo-btn:hover { background-color: #666; }
